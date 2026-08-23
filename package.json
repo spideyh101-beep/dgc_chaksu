@@ -1,0 +1,27 @@
+{
+  "name": "dgc-chakshu",
+  "version": "1.0.0",
+  "description": "DGC Chakshu - Digital Campus Navigation Platform for Dronacharya Government College, Gurugram",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "seed": "cd server && npm run seed",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install"
+  },
+  "keywords": [
+    "campus-navigation",
+    "dgc",
+    "college",
+    "directory",
+    "maps"
+  ],
+  "author": "DGC Tech Army Club",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
