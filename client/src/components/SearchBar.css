@@ -1,0 +1,104 @@
+/* SearchBar Styles */
+.search-bar {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--spacing-lg);
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.search-input {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-xl);
+  padding-left: calc(var(--spacing-xl) + 2rem);
+  font-size: 1rem;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-full);
+  transition: all 0.2s ease;
+  flex: 1;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--secondary-blue);
+  box-shadow: 0 0 0 4px rgba(31, 111, 174, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.search-submit {
+  position: absolute;
+  right: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 0.875rem;
+  border-radius: var(--radius-full);
+}
+
+/* Large Hero Search */
+.search-bar.hero .search-input {
+  padding: var(--spacing-lg) var(--spacing-2xl);
+  padding-left: calc(var(--spacing-2xl) + 2rem);
+  font-size: 1.125rem;
+}
+
+.search-bar.hero .search-submit {
+  right: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-input-wrapper {
+    flex-direction: column;
+  }
+
+  .search-input {
+    margin-bottom: var(--spacing-md);
+    padding-right: var(--spacing-xl);
+  }
+
+  .search-submit {
+    position: static;
+    width: 100%;
+  }
+
+  .search-bar.hero .search-input {
+    padding: var(--spacing-md) var(--spacing-lg);
+    padding-left: calc(var(--spacing-lg) + 2rem);
+    font-size: 1rem;
+  }
+
+  .search-bar.hero .search-submit {
+    padding: var(--spacing-sm) var(--spacing-lg);
+  }
+}
+
+@media (max-width: 390px) {
+  .search-input {
+    font-size: 0.875rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    padding-left: calc(var(--spacing-md) + 2rem);
+  }
+
+  .search-bar.hero .search-input {
+    padding: var(--spacing-sm) var(--spacing-md);
+    padding-left: calc(var(--spacing-md) + 2rem);
+  }
+}
