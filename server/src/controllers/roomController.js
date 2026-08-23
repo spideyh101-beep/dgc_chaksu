@@ -40,6 +40,48 @@ exports.getRooms = async (req, res) => {
   }
 };
 
+exports.searchRooms = async (req, res) => {
+  try {
+    const { q = '' } = req.query;
+    
+    if (!q || q.trim().length === 0) {
+      return res.status(200).json({
+        success: true,
+        data: [],
+        message: 'Search query is required',
+      });
+    }
+    
+    const searchRegex = new RegExp(q, 'i');
+    
+    const rooms = await Room.find({
+      status: 'active',
+      $or: [
+        { name: searchRegex },
+        { roomNumber: searchRegex },
+        { description: searchRegex },
+      ],
+    })
+      .populate('block', 'name slug')
+      .populate('floor', 'floorNumber')
+      .populate('department', 'name slug')
+      .limit(20)
+      .sort({ name: 1 });
+    
+    res.status(200).json({
+      success: true,
+      data: rooms,
+      message: 'Search completed successfully',
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: 'Error searching rooms',
+      error: error.message,
+    });
+  }
+};
+
 exports.getRoomById = async (req, res) => {
   try {
     const room = await Room.findById(req.params.id)
